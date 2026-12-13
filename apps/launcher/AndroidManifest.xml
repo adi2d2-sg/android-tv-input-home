@@ -1,0 +1,34 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.gathin.tvhome" android:versionCode="16" android:versionName="5.6-receiver-shortcut">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <queries>
+        <package android:name="com.mediatek.wwtv.tvcenter" />
+        <package android:name="local.arcvolume" />
+        <intent><action android:name="android.settings.SETTINGS" /></intent>
+    </queries>
+    <application android:label="Input Home" android:icon="@drawable/input_icon" android:banner="@drawable/input_banner"
+        android:allowBackup="false" android:theme="@style/InputHomeTheme">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:launchMode="singleTask" android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service android:name=".AppButtonService" android:label="Input Home app buttons"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/app_buttons" />
+        </service>
+    </application>
+</manifest>
