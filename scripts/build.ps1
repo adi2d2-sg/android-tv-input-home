@@ -1,4 +1,5 @@
 param(
+    [ValidateSet('Xiaomi', 'TCL')][string]$Variant = 'Xiaomi',
     [string]$AndroidSdkRoot = $env:ANDROID_HOME,
     [string]$JavaHome = $env:JAVA_HOME,
     [string]$BuildToolsVersion = '34.0.0',
@@ -34,7 +35,7 @@ if (!(Test-Path -LiteralPath $SigningKeystore)) {
         '-keypass:env', 'TV_TOOLKIT_STORE_PASS', '-alias', $SigningAlias, '-keyalg', 'RSA',
         '-keysize', '2048', '-validity', '3650', '-dname', 'CN=Input Home Development')
 }
-$apps = @('launcher')
+$apps = if ($Variant -eq 'TCL') { @('launcher-tcl') } else { @('launcher') }
 foreach ($module in $apps) {
     $sourceRoot = Join-Path $repoRoot "apps/$module"
     $outputRoot = Join-Path $repoRoot "build/$module"

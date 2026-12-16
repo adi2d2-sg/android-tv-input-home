@@ -21,7 +21,7 @@ Rather than replacing one smart launcher with another, I wanted an input-selecti
 
 ![Earlier iFFALCON input launcher with HDMI 2 focused](docs/screenshots/iffalcon-input-launcher.png)
 
-This source targets Xiaomi/MediaTek TV input services. The iFFALCON capture shows an earlier port.
+The Xiaomi build uses MediaTek TV input services. The TCL build uses TCL TV input services and was tested on a BeyondTV2 running Android 9. The iFFALCON capture shows an earlier port.
 
 ## What it does
 
@@ -34,7 +34,7 @@ This source targets Xiaomi/MediaTek TV input services. The iFFALCON capture show
 
 The TV's normal power and Home handling remain in use. The accessibility service requests key-event filtering, not screen-content retrieval. The launcher has no Internet permission.
 
-**Device-specific:** input enumeration currently filters for `com.mediatek.tvinput`; playback targets `com.mediatek.wwtv.tvcenter`. Netflix/Prime key filtering recognises particular Xiaomi/IR device names and key codes. Do not assume the same packages or key codes on another brand.
+The Xiaomi build reads inputs from `com.mediatek.tvinput` and opens them through `com.mediatek.wwtv.tvcenter`. The TCL build uses `com.tcl.tvinput` and `com.tcl.tv`. Netflix and Prime Video shortcut filtering is specific to the Xiaomi build.
 
 ## Build and try it
 
@@ -45,6 +45,8 @@ pwsh ./scripts/build.ps1 -AndroidSdkRoot "/path/to/Android/Sdk" -JavaHome "/path
 ~~~
 
 The signed development APK is written to **build/launcher/launcher.apk**. Keep the development signing key in **.local/** for future updates. Try input selection and Settings before changing your default Home app. Follow the [install and rollback guide](docs/INSTALL.md).
+
+For a TCL BeyondTV2, add `-Variant TCL` to the build command. The APK is written to `build/launcher-tcl/launcher-tcl.apk`. The TCL Home screen has an ARC Volume shortcut beside Settings. From an input tile, press Up, Left, then OK.
 
 The [AI setup guide](docs/AI-ASSISTED-SETUP.md) has prompts for adapting this launcher with Codex, Claude Code, Antigravity, and Grok. The optional ARC Volume shortcut requires the separate [ARC Volume helper](https://github.com/adi2d2-sg/android-tv-arc-volume).
 
